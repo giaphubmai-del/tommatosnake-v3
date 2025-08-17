@@ -1,0 +1,29 @@
+:root{
+  --accent:#4be76b;
+  --classic:#2e7d32; --speed:#ff6f00; --practice:#1565c0; --ranked:#c62828; --zen:#6a1b9a;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,Arial,Helvetica;background:linear-gradient(180deg,#021026,#03172a);color:#eaf6ff}
+.root{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px}
+.canvas-wrap{display:flex;align-items:center;justify-content:center}
+canvas{border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,0.6);border:8px solid var(--accent);background:linear-gradient(180deg,#071428,#071f36)}
+.hud{position:fixed;left:16px;top:12px;display:flex;gap:12px;z-index:60}
+.pill{background:rgba(255,255,255,0.03);padding:8px 10px;border-radius:8px;font-weight:700}
+.msg{position:fixed;left:50%;transform:translateX(-50%);top:88px;background:rgba(0,0,0,0.6);padding:10px 14px;border-radius:10px;z-index:90;display:none}
+.overlay{position:fixed;inset:0;display:grid;place-items:center;z-index:80}
+.menu-card{width:min(1100px,96vw);background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.04)}
+.menu-head{display:flex;justify-content:space-between;align-items:center}
+.title{font-size:34px;color:var(--accent);margin:0}
+.big-coin{font-weight:900;font-size:22px;color:var(--accent)}
+.modes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.mode-card{background:rgba(255,255,255,0.02);padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);text-align:center}
+.mode-name{font-size:20px;font-weight:900}
+.mode-desc{font-size:13px;color:rgba(230,240,255,0.75);margin-top:6px}
+.mode-btn{margin-top:10px;padding:12px 16px;border-radius:10px;border:none;color:#fff;font-weight:900;cursor:pointer;background:var(--classic)}
+.mode-card:nth-child(2) .mode-btn{background:var(--speed)} .mode-card:nth-child(3) .mode-btn{background:var(--practice)} .mode-card:nth-child(4) .mode-btn{background:var(--ranked)} .mode-card:nth-child(5) .mode-btn{background:var(--zen)}
+.small{font-size:13px;color:rgba(230,240,255,0.7)}
+.shop-grid{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.skin-card{width:220px;padding:10px;border-radius:10px;background:rgba(255,255,255,0.02);text-align:center;border:1px solid rgba(255,255,255,0.03)}
+.hidden{display:none}
+.menu-foot{margin-top:12px}
+@media(max-width:900px){ .modes-grid{grid-template-columns:repeat(1,1fr)} canvas{width:92vw;height:60vw} .skin-card{width:48%} }

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Tommmato Snake — Full Stable</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="root">
+  <div class="canvas-wrap">
+    <canvas id="game" width="1000" height="640"></canvas>
+  </div>
+</div>
+
+<!-- HUD -->
+<div class="hud">
+  <div class="pill">Coins: <span id="coins">0</span></div>
+  <div class="pill">Mode: <span id="modeLabel">-</span></div>
+  <div class="pill">Score: <span id="score">0</span></div>
+  <div class="pill">Skin: <span id="skinLabel">Default</span></div>
+</div>
+
+<!-- Message -->
+<div id="msg" class="msg" style="display:none"></div>
+
+<!-- Menu -->
+<div id="menu" class="overlay">
+  <div class="menu-card">
+    <div class="menu-head">
+      <div>
+        <h1 class="title">Tommmato Snake — Full Stable</h1>
+        <p class="small">Tất cả skill: <strong>Space</strong>. NPC drop apple on death. Skin giá lớn (nghìn).</p>
+      </div>
+      <div class="coin-panel"><div class="small">Coins</div><div id="menuCoins" class="big-coin">0</div></div>
+    </div>
+    <hr>
+    <div class="modes-grid">
+      <div class="mode-card">
+        <div class="mode-name">Classic</div>
+        <div class="mode-desc">Walls kill you. Balanced speed.</div>
+        <button class="mode-btn" data-mode="classic">Play Classic</button>
+      </div>
+      <div class="mode-card">
+        <div class="mode-name">Speed</div>
+        <div class="mode-desc">Faster tick rate.</div>
+        <button class="mode-btn" data-mode="speed">Play Speed</button>
+      </div>
+      <div class="mode-card">
+        <div class="mode-name">Practice (NPC)</div>
+        <div class="mode-desc">1 NPC to train. When NPC hits you, NPC dies and drops apple.</div>
+        <button class="mode-btn" data-mode="practice">Practice NPC</button>
+      </div>
+      <div class="mode-card">
+        <div class="mode-name">Ranked</div>
+        <div class="mode-desc">Larger map, many NPCs. Farm leaderboard.</div>
+        <button class="mode-btn" data-mode="ranked">Play Ranked</button>
+      </div>
+      <div class="mode-card">
+        <div class="mode-name">Zen</div>
+        <div class="mode-desc">Wrap-around map. No death by walls.</div>
+        <button class="mode-btn" data-mode="zen">Play Zen</button>
+      </div>
+      <div class="mode-card">
+        <div class="mode-name">Shop</div>
+        <div class="mode-desc">Buy skins. Prices are large (thousands).</div>
+        <button class="mode-btn" id="openShopBtn">Open Shop</button>
+      </div>
+    </div>
+
+    <div class="menu-foot">
+      <p class="small">Controls: Arrow keys → move. Space → use skin ability. P → pause. Esc → menu.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Shop -->
+<div id="shop" class="overlay hidden">
+  <div class="menu-card">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2>Shop — Skins</h2>
+      <button class="mode-btn" id="closeShopBtn">Close</button>
+    </div>
+    <div id="shopGrid" class="shop-grid"></div>
+    <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+      <div class="small">Your coins: <span id="shopCoins">0</span></div>
+      <div><button class="mode-btn" id="resetBtn">Reset Progress</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- Game Over -->
+<div id="gameOver" class="overlay hidden">
+  <div class="menu-card" style="text-align:center">
+    <h2 id="gameOverTitle">Game Over</h2>
+    <p id="gameOverScore">Score: 0</p>
+    <div style="display:flex;gap:12px;justify-content:center;margin-top:12px">
+      <button class="mode-btn" id="retryBtn">Play Again</button>
+      <button class="mode-btn" id="homeBtn">Quay về Trang Chủ</button>
+    </div>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
